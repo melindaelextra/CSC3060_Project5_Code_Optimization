@@ -78,7 +78,79 @@ void naive_grff(grff_args& args) {
 // TODO: Student Implementation
 // -------------------------------------------------------------------------
 void stu_grff(grff_args& args) {
+    const size_t n = args.a_features.size();
 
+    const float* __restrict__ a = args.a_features.data();
+    const float* __restrict__ b = args.b_features.data();
+    const float* __restrict__ c = args.c_features.data();
+    float* __restrict__ out = args.f_output.data();
+
+    // Temporary buffers yang memang masih dibutuhkan
+    std::vector<float> smooth_a(n);
+    std::vector<float> gate(n);
+
+    // =========================================================
+    // Pass 1:
+    // Compute Gate + A' + sum(A')
+    // =========================================================
+    float sum_a = 0.0f;
+
+    for (size_t i = 0; i < n; ++i) {
+        const float ab = a[i] * b[i];
+
+        const float gval =
+            0.5f * ((ab / (1.0f + std::abs(ab))) + 1.0f);
+
+        gate[i] = gval;
+
+        const float aprime = a[i] + gval;
+
+        smooth_a[i] = aprime; // temporary
+        sum_a += aprime;
+    }
+
+    const float avg_a = sum_a / static_cast<float>(n);
+
+    // =========================================================
+    // Pass 2:
+    // smoothing inplace
+    // =========================================================
+    float prev = smooth_a[0];
+
+    for (size_t i = 1; i < n; ++i) {
+        const float cur = smooth_a[i];
+        smooth_a[i] = 0.5f * (cur + prev);
+        prev = cur;
+    }
+
+    // =========================================================
+    // Pass 3:
+    // final computation fused
+    // =========================================================
+    for (size_t i = 0; i < n; ++i) {
+
+        const float sa = smooth_a[i];
+
+        const float sa_abs =
+            1.0f + std::abs(sa);
+
+        const float cprime =
+            c[i] + (sa / sa_abs);
+
+        const float bprime =
+            b[i] * (1.0f - gate[i]) * avg_a;
+
+        const float h =
+            sa * cprime;
+
+        const float e =
+            (h + bprime) / sa_abs;
+
+        const float result =
+            cprime - e;
+
+        out[i] = std::max(result, 0.0f);
+    }
 }
 
 // -------------------------------------------------------------------------

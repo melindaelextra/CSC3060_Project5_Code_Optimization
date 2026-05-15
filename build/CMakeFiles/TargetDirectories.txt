@@ -1,0 +1,5 @@
+/mnt/c/Users/LENOVO/Documents/OPERATOR_DEVIA/0_DEPI_PUNYA/Ngajar/Melinda/SMT 4/CSC Project5/CSC3060_Project5_Code_Optimization/build/CMakeFiles/kernels.dir
+/mnt/c/Users/LENOVO/Documents/OPERATOR_DEVIA/0_DEPI_PUNYA/Ngajar/Melinda/SMT 4/CSC Project5/CSC3060_Project5_Code_Optimization/build/CMakeFiles/single_bench.dir
+/mnt/c/Users/LENOVO/Documents/OPERATOR_DEVIA/0_DEPI_PUNYA/Ngajar/Melinda/SMT 4/CSC Project5/CSC3060_Project5_Code_Optimization/build/CMakeFiles/run_all.dir
+/mnt/c/Users/LENOVO/Documents/OPERATOR_DEVIA/0_DEPI_PUNYA/Ngajar/Melinda/SMT 4/CSC Project5/CSC3060_Project5_Code_Optimization/build/CMakeFiles/edit_cache.dir
+/mnt/c/Users/LENOVO/Documents/OPERATOR_DEVIA/0_DEPI_PUNYA/Ngajar/Melinda/SMT 4/CSC Project5/CSC3060_Project5_Code_Optimization/build/CMakeFiles/rebuild_cache.dir

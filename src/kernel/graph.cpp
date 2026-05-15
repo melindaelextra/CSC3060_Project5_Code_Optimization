@@ -66,6 +66,29 @@ void stu_graph(std::uint64_t& out, const Graph& graph) {
     // TODO: You may need to add a function to convert data structure (not
     // included in time measurement), then implement your version in
     // stu_graph, whch is called by stu_graph_wrapper.
+    
+    std::uint64_t checksum = 0;
+
+    for (int u = 0; u < graph.n; ++u) {
+
+        const Edge* e = graph.nodes[u].edges;
+
+        // manual unroll
+        while (e) {
+
+            checksum += static_cast<std::uint64_t>(e->to);
+
+            const Edge* next = e->next;
+
+            if (!next) break;
+
+            checksum += static_cast<std::uint64_t>(next->to);
+
+            e = next->next;
+        }
+    }
+
+    out = checksum;
 }
 
 void naive_graph_wrapper(void* ctx) {

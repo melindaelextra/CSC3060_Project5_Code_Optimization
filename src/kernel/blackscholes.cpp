@@ -126,6 +126,7 @@ void stu_BlkSchls(std::vector<float> &CallOptionPrice,
     // TODO:
     // Implement your version for BlkSchls here, then 
     // call it at stu_BlkSchls_wrapper()...
+    
 }
 
 void naive_BlkSchls_wrapper(void *ctx) {

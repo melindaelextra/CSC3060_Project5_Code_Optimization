@@ -162,7 +162,112 @@ void naive_image_proc(image_proc_args& args) {
 // TODO: Student Implementation
 // -------------------------------------------------------------------------
 void stu_image_proc(image_proc_args& args) {
+    const size_t n = args.width * args.height;
 
+    float* __restrict out = args.output.data();
+    const float* __restrict r = args.r_channel.data();
+    const float* __restrict g = args.g_channel.data();
+    const float* __restrict b = args.b_channel.data();
+
+    const float threshold = args.threshold;
+
+    for (size_t i = 0; i < n; ++i) {
+
+        // Stage 1: color_correct inline
+        float r_val = std::min(r[i] * 1.05f + 0.02f, 1.0f);
+        float g_val = std::min(g[i] * 1.05f + 0.02f, 1.0f);
+        float b_val = std::min(b[i] * 1.05f + 0.02f, 1.0f);
+
+        // Stage 2: grayscale
+        float gray =
+            r_val * 0.299f +
+            g_val * 0.587f +
+            b_val * 0.114f;
+
+        // Stage 3: enhance_contrast inline
+        float adjusted =
+            std::clamp((gray - 0.05f) / 0.90f, 0.0f, 1.0f);
+
+        float grayEnhance =
+            adjusted * adjusted * (3.0f - 2.0f * adjusted);
+
+        // Stage 4: hdr_compress inline
+        float intensity = grayEnhance * 1.2f;
+
+        float g1 = intensity * 0.5f;
+        float g2 = g1 * g1 + 0.1f;
+        float g3 = std::sqrt(g2);
+
+        float gain =
+            (g3 > 1.0f) ? (1.0f / g3) : (g3 * 0.95f);
+
+        float result = grayEnhance * gain;
+
+        float compress_val =
+            result / (1.0f + result);
+
+        // Stage 5: masking inline
+        const float p0=0.11f, p1=0.22f, p2=0.33f, p3=0.44f, p4=0.55f;
+        const float p5=0.66f, p6=0.77f, p7=0.88f, p8=0.99f, p9=1.01f;
+
+        float mask;
+
+        if (compress_val > threshold) {
+            mask =
+                (r_val * p0) +
+                (g_val * p1) -
+                (b_val * p2) + p9;
+
+            if (mask > 0.8f)
+                mask *= p3;
+            else
+                mask += p4;
+        } else {
+            mask =
+                (r_val * p5) -
+                (g_val * p6) +
+                (b_val * p7) - p8;
+
+            if (mask < 0.2f)
+                mask += p1;
+            else
+                mask *= p2;
+        }
+
+        float noise =
+            std::sin(compress_val * p0) *
+            std::cos(r_val * p1);
+
+        float final_val =
+            (mask * 0.7f) +
+            (noise * 0.3f);
+
+        mask = std::clamp(final_val, 0.0f, 1.0f);
+
+        // Stage 6: importance_weight inline
+        static const float lut[] = {
+            0.0f, 0.3f, 1.0f, 0.3f, 0.0f
+        };
+
+        float scaled = mask * 4.0f;
+        int idx = std::clamp(static_cast<int>(scaled), 0, 4);
+
+        float weight = scaled - static_cast<float>(idx);
+
+        float importance;
+
+        if (idx < 4)
+            importance =
+                lut[idx] * (1.0f - weight) +
+                lut[idx + 1] * weight;
+        else
+            importance = lut[4];
+
+        out[i] =
+            std::clamp(compress_val * importance,
+                       0.0f,
+                       1.0f);
+    }
 }
 
 

@@ -2,7 +2,6 @@
 #include <cstdint>
 #include <iomanip>
 #include <iostream>
-#include <print>
 #include <vector>
 
 #include "bench.h"
@@ -14,7 +13,7 @@ int main() {
     constexpr size_t relu_size = 1024000;
     relu_args relu_args_naive;
     initialize_relu(&relu_args_naive, relu_size, seed);
-    std::println("\tReLU: vector length={}", relu_size);
+    std::cout << "\tReLU: vector length=" << relu_size << std::endl;
 
     std::vector<bench_t> benchmarks = {
                 {"ReLU (Naive)",

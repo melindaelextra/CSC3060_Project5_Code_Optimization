@@ -218,9 +218,40 @@ void naive_sparse_spmm_wrapper(void *ctx) {
 }
 
 // TODO: Implement your version (e.g. stu_csr_spmm), and call it in stu_sparse_spmm_wrapper
+void stu_csr_spmm(const CSRMatrix &csr,
+                  const std::vector<float> &dense_t,
+                  std::vector<float> &out) {
+
+    const int rows = csr.rows;
+    const int cols = csr.cols;
+    const int dense_cols = dense_t.size() / cols;
+
+    for (int r = 0; r < rows; ++r) {
+
+        float* __restrict__ out_row = &out[r * dense_cols];
+
+        for (int n = 0; n < dense_cols; ++n) {
+
+            const float* __restrict__ bt_row =
+                &dense_t[n * cols];
+
+            float acc = 0.0f;
+
+            const int row_start = csr.row_ptr[r];
+            const int row_end   = csr.row_ptr[r + 1];
+
+            for (int p = row_start; p < row_end; ++p) {
+                acc += csr.values[p] * bt_row[csr.col_idx[p]];
+            }
+
+            out_row[n] = acc;
+        }
+    }
+}
+
 void stu_sparse_spmm_wrapper(void *ctx) {
     auto &args = *static_cast<sparse_spmm_args *>(ctx);
-    csr_spmm(args.csr, args.dense_t, args.out);
+    stu_csr_spmm(args.csr, args.dense_t, args.out);
 }
 
 bool sparse_spmm_check(void *stu_ctx, void *ref_ctx, lab_test_func naive_func) {

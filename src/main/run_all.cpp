@@ -2,7 +2,6 @@
 #include <cstdint>
 #include <iomanip>
 #include <iostream>
-#include <print>
 #include <vector>
 
 #include "bench.h"
@@ -144,62 +143,62 @@ int main() {
                   << ", nnz=" << sparse_args_ref.csr.values.size() << '\n';
 
         // TODO: Uncomment this block when the student implementation exists.
-        // sparse_spmm_args sparse_args_stu;
-        // initialize_spmm(sparse_args_stu, 512, 512, -1, {}, seed);
-        // run_benchmark({"Sparse SpMM",
-        //                stu_sparse_spmm_wrapper,
-        //                naive_sparse_spmm_wrapper,
-        //                sparse_spmm_check,
-        //                &sparse_args_stu,
-        //                &sparse_args_ref,
-        //                BASELINE_SPARSE_SPMM,
-        //                NAIVE_SPEEDUP_LOWER_BOUND_SPARSE_SPMM});
-
-        // TODO: Comment this block when the student implementation exists:
+        sparse_spmm_args sparse_args_stu;
+        initialize_spmm(sparse_args_stu, 512, 512, -1, {}, seed);
         run_benchmark({"Sparse SpMM",
-                       nullptr,
+                       stu_sparse_spmm_wrapper,
                        naive_sparse_spmm_wrapper,
                        sparse_spmm_check,
-                       nullptr,
+                       &sparse_args_stu,
                        &sparse_args_ref,
                        BASELINE_SPARSE_SPMM,
                        NAIVE_SPEEDUP_LOWER_BOUND_SPARSE_SPMM});
+
+        // TODO: Comment this block when the student implementation exists:
+        //run_benchmark({"Sparse SpMM",
+        //               nullptr,
+        //               naive_sparse_spmm_wrapper,
+        //               sparse_spmm_check,
+        //               nullptr,
+        //               &sparse_args_ref,
+        //               BASELINE_SPARSE_SPMM,
+        //               NAIVE_SPEEDUP_LOWER_BOUND_SPARSE_SPMM});
     }
 
     {
         constexpr size_t relu_size = 1024000;
         relu_args relu_args_ref;
         initialize_relu(&relu_args_ref, relu_size, seed);
-        std::println("ReLU: vector length={}", relu_size);
+        std::cout << "ReLU: vector length=" << relu_size << std::endl;
 
         // TODO: Uncomment this block when the student implementation exists.
-        // relu_args relu_args_stu;
-        // initialize_relu(&relu_args_stu, relu_size, seed);
-        // run_benchmark({"ReLU",
-        //                stu_relu_wrapper,
-        //                naive_relu_wrapper,
-        //                relu_check,
-        //                &relu_args_stu,
-        //                &relu_args_ref,
-        //                BASELINE_RELU,
-        //                NAIVE_SPEEDUP_LOWER_BOUND_RELU});
-
-        // TODO: Comment this block when the student implementation exists:
+        relu_args relu_args_stu;
+        initialize_relu(&relu_args_stu, relu_size, seed);
         run_benchmark({"ReLU",
-                       nullptr,
+                       stu_relu_wrapper,
                        naive_relu_wrapper,
                        relu_check,
-                       nullptr,
+                       &relu_args_stu,
                        &relu_args_ref,
                        BASELINE_RELU,
                        NAIVE_SPEEDUP_LOWER_BOUND_RELU});
+
+        // TODO: Comment this block when the student implementation exists:
+        //run_benchmark({"ReLU",
+        //               nullptr,
+        //               naive_relu_wrapper,
+        //               relu_check,
+        //               nullptr,
+        //               &relu_args_ref,
+        //               BASELINE_RELU,
+        //               NAIVE_SPEEDUP_LOWER_BOUND_RELU});
     }
 
     {
         constexpr size_t bitwise_size = 1024000;
         bitwise_args bitwise_args_ref;
         initialize_bitwise(&bitwise_args_ref, bitwise_size, seed);
-        std::println("Bitwise: vector length={}", bitwise_size);
+        std::cout << "Bitwise: vector length=" << bitwise_size << std::endl;
 
         // TODO: Uncomment this block when the student implementation exists.
         // bitwise_args bitwise_args_stu;
@@ -293,27 +292,26 @@ int main() {
                   << ", avg_degree=" << graph_avg_degree << '\n';
 
         // TODO: Uncomment this block when the student implementation exists.
-        // graph_args graph_args_stu;
-        // initialize_graph(&graph_args_stu, graph_node_count, graph_avg_degree, seed);
-        // convert_graph_to_csr(graph_args_stu.graph_csr, graph_args_stu.graph);
-        // run_benchmark({"Graph",
-        //                stu_graph_wrapper,
-        //                naive_graph_wrapper,
-        //                graph_check,
-        //                &graph_args_stu,
-        //                &graph_args_ref,
-        //                BASELINE_GRAPH,
-        //                NAIVE_SPEEDUP_LOWER_BOUND_GRAPH});
-
-        // TODO: Comment this block when the student implementation exists:
+        graph_args graph_args_stu;
+        initialize_graph(&graph_args_stu, graph_node_count, graph_avg_degree, seed);
         run_benchmark({"Graph",
-                       nullptr,
+                       stu_graph_wrapper,
                        naive_graph_wrapper,
                        graph_check,
-                       nullptr,
+                       &graph_args_stu,
                        &graph_args_ref,
                        BASELINE_GRAPH,
                        NAIVE_SPEEDUP_LOWER_BOUND_GRAPH});
+
+        // TODO: Comment this block when the student implementation exists:
+        //run_benchmark({"Graph",
+        //               nullptr,
+        //               naive_graph_wrapper,
+        //               graph_check,
+        //               nullptr,
+        //               &graph_args_ref,
+        //               BASELINE_GRAPH,
+        //               NAIVE_SPEEDUP_LOWER_BOUND_GRAPH});
     }
 
     {
@@ -324,26 +322,26 @@ int main() {
                   << '\n';
 
         // TODO: Uncomment this block when the student implementation exists.
-        // grff_args grff_args_stu;
-        // initialize_grff(&grff_args_stu, grff_size, seed);
-        // run_benchmark({"GRFF",
-        //                stu_grff_wrapper,
-        //                naive_grff_wrapper,
-        //                grff_check,
-        //                &grff_args_stu,
-        //                &grff_args_ref,
-        //                BASELINE_GRFF,
-        //                NAIVE_SPEEDUP_LOWER_BOUND_GRFF});
-
-        // TODO: Comment this block when the student implementation exists:
+        grff_args grff_args_stu;
+        initialize_grff(&grff_args_stu, grff_size, seed);
         run_benchmark({"GRFF",
-                       nullptr,
+                       stu_grff_wrapper,
                        naive_grff_wrapper,
                        grff_check,
-                       nullptr,
+                       &grff_args_stu,
                        &grff_args_ref,
                        BASELINE_GRFF,
                        NAIVE_SPEEDUP_LOWER_BOUND_GRFF});
+
+        // TODO: Comment this block when the student implementation exists:
+        //run_benchmark({"GRFF",
+        //               nullptr,
+        //               naive_grff_wrapper,
+        //               grff_check,
+        //               nullptr,
+        //               &grff_args_ref,
+        //               BASELINE_GRFF,
+        //               NAIVE_SPEEDUP_LOWER_BOUND_GRFF});
     }
 
     {
@@ -355,26 +353,26 @@ int main() {
                   << image_args_ref.height << '\n';
 
         // TODO: Uncomment this block when the student implementation exists.
-        // image_proc_args image_args_stu;
-        // initialize_image_proc(&image_args_stu, image_width, image_height, seed);
-        // run_benchmark({"Image Proc",
-        //                stu_image_proc_wrapper,
-        //                naive_image_proc_wrapper,
-        //                image_proc_check,
-        //                &image_args_stu,
-        //                &image_args_ref,
-        //                BASELINE_IMAGE_PROC,
-        //                NAIVE_SPEEDUP_LOWER_BOUND_IMAGE_PROC});
-
-        // TODO: Comment this block when the student implementation exists:
+        image_proc_args image_args_stu;
+        initialize_image_proc(&image_args_stu, image_width, image_height, seed);
         run_benchmark({"Image Proc",
-                       nullptr,
+                       stu_image_proc_wrapper,
                        naive_image_proc_wrapper,
                        image_proc_check,
-                       nullptr,
+                       &image_args_stu,
                        &image_args_ref,
                        BASELINE_IMAGE_PROC,
                        NAIVE_SPEEDUP_LOWER_BOUND_IMAGE_PROC});
+
+        // TODO: Comment this block when the student implementation exists:
+        //run_benchmark({"Image Proc",
+        //               nullptr,
+        //               naive_image_proc_wrapper,
+        //               image_proc_check,
+        //               nullptr,
+        //               &image_args_ref,
+        //               BASELINE_IMAGE_PROC,
+        //               NAIVE_SPEEDUP_LOWER_BOUND_IMAGE_PROC});
     }
 
     {
@@ -416,10 +414,11 @@ int main() {
     if (gm_enable && !baseline_speedups.empty()) {
         const double geometric_mean_speedup =
             calculate_geometric_mean_speedup(baseline_speedups);
-        std::println("\nGeometric mean speedup: {:.3f}x",
-                     geometric_mean_speedup);
+        std::cout << "\nGeometric mean speedup: "
+                  << geometric_mean_speedup
+                  << "x" << std::endl;
     } else {
-        std::println("\nGeometric mean speedup: N/A");
+        std::cout << "\nGeometric mean speedup: N/A" << std::endl;
     }
 #endif
 

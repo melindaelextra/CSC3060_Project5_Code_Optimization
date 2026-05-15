@@ -3,7 +3,7 @@
 
 #include <cmath>
 #include <chrono>
-#include <print>
+#include <iostream>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -61,11 +61,7 @@ inline constexpr bool kDebugEnabled = false;
 #endif
 
 template <typename... Args>
-inline void debug_log(std::format_string<Args...> fmt, Args &&...args) {
-    if constexpr (kDebugEnabled) {
-        std::print(fmt, std::forward<Args>(args)...);
-    }
-}
+inline void debug_log(Args&&...) {}
 
 template <typename Func>
 static inline std::chrono::nanoseconds measure_time(Func &&func) {
