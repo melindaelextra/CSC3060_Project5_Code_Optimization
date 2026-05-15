@@ -113,26 +113,26 @@ int main() {
                   << black_args_ref.spot_price.size() << '\n';
 
         // TODO: Uncomment this block when the student implementation exists.
-        // blackscholes_args black_args_stu;
-        // initialize_blackscholes(black_args_stu, 81920, seed);
-        // run_benchmark({"Black-Scholes",
-        //                stu_BlkSchls_wrapper,
-        //                naive_BlkSchls_wrapper,
-        //                BlkSchls_check,
-        //                &black_args_stu,
-        //                &black_args_ref,
-        //                BASELINE_BLACKSCHOLES,
-        //                NAIVE_SPEEDUP_LOWER_BOUND_BLACKSCHOLES});
-
-        // TODO: Comment this block when the student implementation exists:
+        blackscholes_args black_args_stu;
+        initialize_blackscholes(black_args_stu, 81920, seed);
         run_benchmark({"Black-Scholes",
-                       nullptr,
+                       stu_BlkSchls_wrapper,
                        naive_BlkSchls_wrapper,
                        BlkSchls_check,
-                       nullptr,
+                       &black_args_stu,
                        &black_args_ref,
                        BASELINE_BLACKSCHOLES,
                        NAIVE_SPEEDUP_LOWER_BOUND_BLACKSCHOLES});
+
+        // TODO: Comment this block when the student implementation exists:
+        //run_benchmark({"Black-Scholes",
+        //               nullptr,
+        //               naive_BlkSchls_wrapper,
+        //               BlkSchls_check,
+        //               nullptr,
+        //               &black_args_ref,
+        //               BASELINE_BLACKSCHOLES,
+        //               NAIVE_SPEEDUP_LOWER_BOUND_BLACKSCHOLES});
     }
 
     {
@@ -201,26 +201,26 @@ int main() {
         std::cout << "Bitwise: vector length=" << bitwise_size << std::endl;
 
         // TODO: Uncomment this block when the student implementation exists.
-        // bitwise_args bitwise_args_stu;
-        // initialize_bitwise(&bitwise_args_stu, bitwise_size, seed);
-        // run_benchmark({"Bitwise",
-        //                stu_bitwise_wrapper,
-        //                naive_bitwise_wrapper,
-        //                bitwise_check,
-        //                &bitwise_args_stu,
-        //                &bitwise_args_ref,
-        //                BASELINE_BITWISE,
-        //                NAIVE_SPEEDUP_LOWER_BOUND_BITWISE});
-
-        // TODO: Comment this block when the student implementation exists:
+        bitwise_args bitwise_args_stu;
+        initialize_bitwise(&bitwise_args_stu, bitwise_size, seed);
         run_benchmark({"Bitwise",
-                       nullptr,
+                       stu_bitwise_wrapper,
                        naive_bitwise_wrapper,
                        bitwise_check,
-                       nullptr,
+                       &bitwise_args_stu,
                        &bitwise_args_ref,
                        BASELINE_BITWISE,
                        NAIVE_SPEEDUP_LOWER_BOUND_BITWISE});
+
+        // TODO: Comment this block when the student implementation exists:
+        //run_benchmark({"Bitwise",
+        //               nullptr,
+        //               naive_bitwise_wrapper,
+        //               bitwise_check,
+        //               nullptr,
+        //               &bitwise_args_ref,
+        //               BASELINE_BITWISE,
+        //               NAIVE_SPEEDUP_LOWER_BOUND_BITWISE});
     }
 
     {
@@ -229,26 +229,26 @@ int main() {
         std::cout << "MatMul: n=" << matmul_args_ref.n << '\n';
 
         // TODO: Uncomment this block when the student implementation exists.
-        // matmul_args matmul_args_stu;
-        // initialize_matmul(matmul_args_stu, 512, seed);
-        // run_benchmark({"MatMul",
-        //                stu_matmul_wrapper,
-        //                naive_matmul_wrapper,
-        //                matmul_check,
-        //                &matmul_args_stu,
-        //                &matmul_args_ref,
-        //                BASELINE_MATMUL,
-        //                NAIVE_SPEEDUP_LOWER_BOUND_MATMUL});
-
-        // TODO: Comment this block when the student implementation exists:
+        matmul_args matmul_args_stu;
+        initialize_matmul(matmul_args_stu, 512, seed);
         run_benchmark({"MatMul",
-                       nullptr,
+                       stu_matmul_wrapper,
                        naive_matmul_wrapper,
                        matmul_check,
-                       nullptr,
+                       &matmul_args_stu,
                        &matmul_args_ref,
                        BASELINE_MATMUL,
                        NAIVE_SPEEDUP_LOWER_BOUND_MATMUL});
+
+        // TODO: Comment this block when the student implementation exists:
+        //run_benchmark({"MatMul",
+        //               nullptr,
+        //               naive_matmul_wrapper,
+        //               matmul_check,
+        //               nullptr,
+        //               &matmul_args_ref,
+        //               BASELINE_MATMUL,
+        //               NAIVE_SPEEDUP_LOWER_BOUND_MATMUL});
     }
 
     {
@@ -258,26 +258,26 @@ int main() {
                   << ", trace_length=" << trace_args_ref.trace.size() << '\n';
 
         // TODO: Uncomment this block when the student implementation exists.
-        // trace_replay_args trace_args_stu;
-        // initialize_trace_replay(trace_args_stu, 1 << 16, 1 << 20, seed);
-        // run_benchmark({"Trace Replay",
-        //                stu_trace_replay_wrapper,
-        //                naive_trace_replay_wrapper,
-        //                trace_replay_check,
-        //                &trace_args_stu,
-        //                &trace_args_ref,
-        //                BASELINE_TRACE_REPLAY,
-        //                NAIVE_SPEEDUP_LOWER_BOUND_TRACE_REPLAY});
-
-        // TODO: Comment this block when the student implementation exists:
+        trace_replay_args trace_args_stu;
+        initialize_trace_replay(trace_args_stu, 1 << 16, 1 << 20, seed);
         run_benchmark({"Trace Replay",
-                       nullptr,
+                       stu_trace_replay_wrapper,
                        naive_trace_replay_wrapper,
                        trace_replay_check,
-                       nullptr,
+                       &trace_args_stu,
                        &trace_args_ref,
                        BASELINE_TRACE_REPLAY,
                        NAIVE_SPEEDUP_LOWER_BOUND_TRACE_REPLAY});
+
+        // TODO: Comment this block when the student implementation exists:
+        //run_benchmark({"Trace Replay",
+        //               nullptr,
+        //               naive_trace_replay_wrapper,
+        //               trace_replay_check,
+        //               nullptr,
+        //               &trace_args_ref,
+        //               BASELINE_TRACE_REPLAY,
+        //               NAIVE_SPEEDUP_LOWER_BOUND_TRACE_REPLAY});
     }
 
     {
@@ -386,28 +386,28 @@ int main() {
         std::cout << "Filter Gradient: " << height << " x " << width << '\n';
 
         // TODO: Uncomment this block when the student implementation exists.
-        // filter_gradient_args filter_gradient_args_stu;
-        // initialize_filter_gradient(&filter_gradient_args_stu, width, height, seed);
-        // convert_soa_to_aos(filter_gradient_args_stu.aos_data,
-        //                    filter_gradient_args_stu.data);
-        // run_benchmark({"Filter Gradient",
-        //                stu_filter_gradient_wrapper,
-        //                naive_filter_gradient_wrapper,
-        //                filter_gradient_check,
-        //                &filter_gradient_args_stu,
-        //                &filter_gradient_args_ref,
-        //                BASELINE_FILTER_GRADIENT,
-        //                NAIVE_SPEEDUP_LOWER_BOUND_FILTER_GRADIENT});
-
-        // TODO: Comment this block when the student implementation exists:
+        filter_gradient_args filter_gradient_args_stu;
+        initialize_filter_gradient(&filter_gradient_args_stu, width, height, seed);
+        //convert_soa_to_aos(filter_gradient_args_stu.aos_data,
+        //                   filter_gradient_args_stu.data);
         run_benchmark({"Filter Gradient",
-                       nullptr,
+                       stu_filter_gradient_wrapper,
                        naive_filter_gradient_wrapper,
                        filter_gradient_check,
-                       nullptr,
+                       &filter_gradient_args_stu,
                        &filter_gradient_args_ref,
                        BASELINE_FILTER_GRADIENT,
                        NAIVE_SPEEDUP_LOWER_BOUND_FILTER_GRADIENT});
+
+        // TODO: Comment this block when the student implementation exists:
+        //run_benchmark({"Filter Gradient",
+        //               nullptr,
+        //               naive_filter_gradient_wrapper,
+        //               filter_gradient_check,
+        //               nullptr,
+        //               &filter_gradient_args_ref,
+        //               BASELINE_FILTER_GRADIENT,
+        //               NAIVE_SPEEDUP_LOWER_BOUND_FILTER_GRADIENT});
     }
 
 #if GEOMETRIC_MEAN

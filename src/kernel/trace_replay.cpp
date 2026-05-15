@@ -93,6 +93,27 @@ void stu_trace_replay(uint64_t& out,
                       const std::vector<RequestRecord>& records,
                       const std::vector<uint32_t>& trace) {
     // TODO: Implement your version, and call it in stu_trace_replay_wrapper
+    constexpr uint64_t order_mix = 1315423911ull;
+
+    const size_t n = trace.size();
+
+    uint64_t total = 0;
+
+    for (size_t i = 0; i < n; ++i) {
+
+        const RequestRecord& r =
+            records[trace[i]];
+
+        const uint64_t cost =
+            static_cast<uint64_t>(r.base_cost)
+            + (static_cast<uint64_t>(r.retry_penalty) << 1)
+            + static_cast<uint64_t>(r.miss_penalty)
+            + (static_cast<uint64_t>(r.bytes) >> 4);
+
+        total = total * order_mix + cost;
+    }
+
+    out = total;
 }
 
 void naive_trace_replay_wrapper(void* ctx) {

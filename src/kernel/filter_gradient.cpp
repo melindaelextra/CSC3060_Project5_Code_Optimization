@@ -126,6 +126,96 @@ void stu_filter_gradient(float& out, const data_struct& data,
     // TODO: You may need to add a function to convert data structure (not 
     // included in time measurement), then implement your version in 
     // stu_filter_gradient, whch is called by stu_filter_gradient_wrapper.
+    const std::size_t W = width;
+    const std::size_t H = height;
+    constexpr float inv9 = 1.0f / 9.0f;
+
+    double total = 0.0;
+
+    const float* __restrict__ a = data.a.data();
+    const float* __restrict__ b = data.b.data();
+    const float* __restrict__ c = data.c.data();
+    const float* __restrict__ d = data.d.data();
+    const float* __restrict__ e = data.e.data();
+    const float* __restrict__ f = data.f.data();
+    const float* __restrict__ g = data.g.data();
+    const float* __restrict__ h = data.h.data();
+    const float* __restrict__ i_arr = data.i.data();
+
+    for (std::size_t y = 1; y + 1 < H; ++y) {
+
+        const std::size_t ym1 = (y - 1) * W;
+        const std::size_t y0  = y * W;
+        const std::size_t yp1 = (y + 1) * W;
+
+        for (std::size_t x = 1; x + 1 < W; ++x) {
+
+            const std::size_t xm1 = x - 1;
+            const std::size_t xp1 = x + 1;
+
+            // ---- 3x3 averages ----
+
+            float sum_a =
+                a[ym1 + xm1] + a[ym1 + x] + a[ym1 + xp1] +
+                a[y0  + xm1] + a[y0  + x] + a[y0  + xp1] +
+                a[yp1 + xm1] + a[yp1 + x] + a[yp1 + xp1];
+
+            float sum_b =
+                b[ym1 + xm1] + b[ym1 + x] + b[ym1 + xp1] +
+                b[y0  + xm1] + b[y0  + x] + b[y0  + xp1] +
+                b[yp1 + xm1] + b[yp1 + x] + b[yp1 + xp1];
+
+            float sum_c =
+                c[ym1 + xm1] + c[ym1 + x] + c[ym1 + xp1] +
+                c[y0  + xm1] + c[y0  + x] + c[y0  + xp1] +
+                c[yp1 + xm1] + c[yp1 + x] + c[yp1 + xp1];
+
+            const float avg_a = sum_a * inv9;
+            const float avg_b = sum_b * inv9;
+            const float avg_c = sum_c * inv9;
+
+            const float p1 = avg_a * avg_b + avg_c;
+
+            // ---- Sobel X ----
+
+            const float sobel_dx =
+                -d[ym1 + xm1] + d[ym1 + xp1]
+                -2.0f * d[y0 + xm1] + 2.0f * d[y0 + xp1]
+                -d[yp1 + xm1] + d[yp1 + xp1];
+
+            const float sobel_ex =
+                -e[ym1 + xm1] + e[ym1 + xp1]
+                -2.0f * e[y0 + xm1] + 2.0f * e[y0 + xp1]
+                -e[yp1 + xm1] + e[yp1 + xp1];
+
+            const float sobel_fx =
+                -f[ym1 + xm1] + f[ym1 + xp1]
+                -2.0f * f[y0 + xm1] + 2.0f * f[y0 + xp1]
+                -f[yp1 + xm1] + f[yp1 + xp1];
+
+            const float p2 = sobel_dx * sobel_ex + sobel_fx;
+
+            // ---- Sobel Y ----
+
+            const float sobel_gy =
+                -g[ym1 + xm1] - 2.0f * g[ym1 + x] - g[ym1 + xp1]
+                +g[yp1 + xm1] + 2.0f * g[yp1 + x] + g[yp1 + xp1];
+
+            const float sobel_hy =
+                -h[ym1 + xm1] - 2.0f * h[ym1 + x] - h[ym1 + xp1]
+                +h[yp1 + xm1] + 2.0f * h[yp1 + x] + h[yp1 + xp1];
+
+            const float sobel_iy =
+                -i_arr[ym1 + xm1] - 2.0f * i_arr[ym1 + x] - i_arr[ym1 + xp1]
+                +i_arr[yp1 + xm1] + 2.0f * i_arr[yp1 + x] + i_arr[yp1 + xp1];
+
+            const float p3 = sobel_gy * sobel_hy + sobel_iy;
+
+            total += p1 + p2 + p3;
+        }
+    }
+
+    out = static_cast<float>(total);
 }
 
 void naive_filter_gradient_wrapper(void* ctx) {

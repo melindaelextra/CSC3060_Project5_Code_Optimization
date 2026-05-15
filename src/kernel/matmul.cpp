@@ -49,6 +49,42 @@ void stu_matmul(std::vector<float>& C,
                 const std::vector<float>& B,
                 int n) {
     // TODO: Implement your version, and call it in stu_matmul_wrapper
+    constexpr int BS = 32;
+
+    std::fill(C.begin(), C.end(), 0.0f);
+
+    // transpose B
+    std::vector<float> BT(n * n);
+
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            BT[j * n + i] = B[i * n + j];
+        }
+    }
+
+#pragma omp parallel for collapse(2)
+    for (int ii = 0; ii < n; ii += BS) {
+        for (int jj = 0; jj < n; jj += BS) {
+
+            for (int kk = 0; kk < n; kk += BS) {
+
+                for (int i = ii; i < std::min(ii + BS, n); ++i) {
+
+                    for (int j = jj; j < std::min(jj + BS, n); ++j) {
+
+                        float sum = C[i * n + j];
+
+#pragma GCC ivdep
+                        for (int k = kk; k < std::min(kk + BS, n); ++k) {
+                            sum += A[i * n + k] * BT[j * n + k];
+                        }
+
+                        C[i * n + j] = sum;
+                    }
+                }
+            }
+        }
+    }
 }
 
 void naive_matmul_wrapper(void* ctx) {

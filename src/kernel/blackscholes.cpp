@@ -126,6 +126,104 @@ void stu_BlkSchls(std::vector<float> &CallOptionPrice,
     // TODO:
     // Implement your version for BlkSchls here, then 
     // call it at stu_BlkSchls_wrapper()...
+    const size_t n = spotPrice.size();
+#pragma omp simd
+    for (size_t i = 0; i < n; ++i) {
+
+        const float s = spotPrice[i];
+        const float k = strike[i];
+        const float r = rate[i];
+        const float v = volatility[i];
+        const float t = time[i];
+
+        const float sqrt_t = std::sqrt(t);
+        const float log_term = std::log(s / k);
+        const float v2 = v * v;
+
+        const float den = v * sqrt_t;
+
+        const float d1 =
+            (log_term + (r + 0.5f * v2) * t) / den;
+
+        const float d2 = d1 - den;
+
+        // ---- CNDF(d1) inline ----
+        float x1 = d1;
+        int sign1 = 0;
+
+        if (x1 < 0.0f) {
+            x1 = -x1;
+            sign1 = 1;
+        }
+
+        const float exp1 =
+            std::exp(-0.5f * x1 * x1) * inv_sqrt_2xPI;
+
+        const float kk1 = 1.0f / (1.0f + p_val * x1);
+
+        const float kk1_2 = kk1 * kk1;
+        const float kk1_3 = kk1_2 * kk1;
+        const float kk1_4 = kk1_3 * kk1;
+        const float kk1_5 = kk1_4 * kk1;
+
+        float cnd1 =
+            kk1 * coefficient_a1 +
+            kk1_2 * coefficient_a2 +
+            kk1_3 * coefficient_a3 +
+            kk1_4 * coefficient_a4 +
+            kk1_5 * coefficient_a5;
+
+        cnd1 = 1.0f - cnd1 * exp1;
+
+        if (sign1)
+            cnd1 = 1.0f - cnd1;
+
+        // ---- CNDF(d2) inline ----
+        float x2 = d2;
+        int sign2 = 0;
+
+        if (x2 < 0.0f) {
+            x2 = -x2;
+            sign2 = 1;
+        }
+
+        const float exp2 =
+            std::exp(-0.5f * x2 * x2) * inv_sqrt_2xPI;
+
+        const float kk2 = 1.0f / (1.0f + p_val * x2);
+
+        const float kk2_2 = kk2 * kk2;
+        const float kk2_3 = kk2_2 * kk2;
+        const float kk2_4 = kk2_3 * kk2;
+        const float kk2_5 = kk2_4 * kk2;
+
+        float cnd2 =
+            kk2 * coefficient_a1 +
+            kk2_2 * coefficient_a2 +
+            kk2_3 * coefficient_a3 +
+            kk2_4 * coefficient_a4 +
+            kk2_5 * coefficient_a5;
+
+        cnd2 = 1.0f - cnd2 * exp2;
+
+        if (sign2)
+            cnd2 = 1.0f - cnd2;
+
+        // ---- option pricing ----
+
+        const float future =
+            k * std::exp(-r * t);
+
+        const float call =
+            s * cnd1 - future * cnd2;
+
+        const float put =
+            future * (1.0f - cnd2)
+            - s * (1.0f - cnd1);
+
+        CallOptionPrice[i] = call;
+        PutOptionPrice[i] = put;
+    }
     
 }
 
