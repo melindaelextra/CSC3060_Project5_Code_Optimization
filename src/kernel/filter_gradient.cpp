@@ -130,8 +130,6 @@ void stu_filter_gradient(float& out, const data_struct& data,
     const std::size_t H = height;
     constexpr float inv9 = 1.0f / 9.0f;
 
-    double total = 0.0;
-
     const float* __restrict__ a = data.a.data();
     const float* __restrict__ b = data.b.data();
     const float* __restrict__ c = data.c.data();
@@ -142,7 +140,10 @@ void stu_filter_gradient(float& out, const data_struct& data,
     const float* __restrict__ h = data.h.data();
     const float* __restrict__ i_arr = data.i.data();
 
-    for (std::size_t y = 1; y + 1 < H; ++y) {
+    double total = 0.0;
+
+    #pragma omp parallel for reduction(+:total) schedule(static)
+    for (std::size_t y = 1; y < (H - 1); ++y) {
 
         const std::size_t ym1 = (y - 1) * W;
         const std::size_t y0  = y * W;
@@ -151,24 +152,39 @@ void stu_filter_gradient(float& out, const data_struct& data,
         for (std::size_t x = 1; x + 1 < W; ++x) {
 
             const std::size_t xm1 = x - 1;
+            const std::size_t x0  = x;
             const std::size_t xp1 = x + 1;
 
-            // ---- 3x3 averages ----
+            const std::size_t xm1_ym1 = ym1 + xm1;
+            const std::size_t x_ym1   = ym1 + x0;
+            const std::size_t xp1_ym1 = ym1 + xp1;
 
-            float sum_a =
-                a[ym1 + xm1] + a[ym1 + x] + a[ym1 + xp1] +
-                a[y0  + xm1] + a[y0  + x] + a[y0  + xp1] +
-                a[yp1 + xm1] + a[yp1 + x] + a[yp1 + xp1];
+            const std::size_t xm1_y0 = y0 + xm1;
+            const std::size_t x_y0   = y0 + x0;
+            const std::size_t xp1_y0 = y0 + xp1;
 
-            float sum_b =
-                b[ym1 + xm1] + b[ym1 + x] + b[ym1 + xp1] +
-                b[y0  + xm1] + b[y0  + x] + b[y0  + xp1] +
-                b[yp1 + xm1] + b[yp1 + x] + b[yp1 + xp1];
+            const std::size_t xm1_yp1 = yp1 + xm1;
+            const std::size_t x_yp1   = yp1 + x0;
+            const std::size_t xp1_yp1 = yp1 + xp1;
 
-            float sum_c =
-                c[ym1 + xm1] + c[ym1 + x] + c[ym1 + xp1] +
-                c[y0  + xm1] + c[y0  + x] + c[y0  + xp1] +
-                c[yp1 + xm1] + c[yp1 + x] + c[yp1 + xp1];
+            // -------------------------
+            // 3x3 mean filter (A, B, C)
+            // -------------------------
+
+            const float sum_a =
+                a[xm1_ym1] + a[x_ym1] + a[xp1_ym1] +
+                a[xm1_y0]  + a[x_y0]  + a[xp1_y0] +
+                a[xm1_yp1] + a[x_yp1] + a[xp1_yp1];
+
+            const float sum_b =
+                b[xm1_ym1] + b[x_ym1] + b[xp1_ym1] +
+                b[xm1_y0]  + b[x_y0]  + b[xp1_y0] +
+                b[xm1_yp1] + b[x_yp1] + b[xp1_yp1];
+
+            const float sum_c =
+                c[xm1_ym1] + c[x_ym1] + c[xp1_ym1] +
+                c[xm1_y0]  + c[x_y0]  + c[xp1_y0] +
+                c[xm1_yp1] + c[x_yp1] + c[xp1_yp1];
 
             const float avg_a = sum_a * inv9;
             const float avg_b = sum_b * inv9;
@@ -176,42 +192,46 @@ void stu_filter_gradient(float& out, const data_struct& data,
 
             const float p1 = avg_a * avg_b + avg_c;
 
-            // ---- Sobel X ----
+            // -------------------------
+            // Sobel X (D, E, F)
+            // -------------------------
 
-            const float sobel_dx =
-                -d[ym1 + xm1] + d[ym1 + xp1]
-                -2.0f * d[y0 + xm1] + 2.0f * d[y0 + xp1]
-                -d[yp1 + xm1] + d[yp1 + xp1];
+            const float d_x =
+                -d[xm1_ym1] + d[xp1_ym1]
+                -2.0f * d[xm1_y0] + 2.0f * d[xp1_y0]
+                -d[xm1_yp1] + d[xp1_yp1];
 
-            const float sobel_ex =
-                -e[ym1 + xm1] + e[ym1 + xp1]
-                -2.0f * e[y0 + xm1] + 2.0f * e[y0 + xp1]
-                -e[yp1 + xm1] + e[yp1 + xp1];
+            const float e_x =
+                -e[xm1_ym1] + e[xp1_ym1]
+                -2.0f * e[xm1_y0] + 2.0f * e[xp1_y0]
+                -e[xm1_yp1] + e[xp1_yp1];
 
-            const float sobel_fx =
-                -f[ym1 + xm1] + f[ym1 + xp1]
-                -2.0f * f[y0 + xm1] + 2.0f * f[y0 + xp1]
-                -f[yp1 + xm1] + f[yp1 + xp1];
+            const float f_x =
+                -f[xm1_ym1] + f[xp1_ym1]
+                -2.0f * f[xm1_y0] + 2.0f * f[xp1_y0]
+                -f[xm1_yp1] + f[xp1_yp1];
 
-            const float p2 = sobel_dx * sobel_ex + sobel_fx;
+            const float p2 = d_x * e_x + f_x;
 
-            // ---- Sobel Y ----
+            // -------------------------
+            // Sobel Y (G, H, I)
+            // -------------------------
 
-            const float sobel_gy =
-                -g[ym1 + xm1] - 2.0f * g[ym1 + x] - g[ym1 + xp1]
-                +g[yp1 + xm1] + 2.0f * g[yp1 + x] + g[yp1 + xp1];
+            const float g_y =
+                -g[xm1_ym1] - 2.0f * g[x_ym1] - g[xp1_ym1]
+                + g[xm1_yp1] + 2.0f * g[x_yp1] + g[xp1_yp1];
 
-            const float sobel_hy =
-                -h[ym1 + xm1] - 2.0f * h[ym1 + x] - h[ym1 + xp1]
-                +h[yp1 + xm1] + 2.0f * h[yp1 + x] + h[yp1 + xp1];
+            const float h_y =
+                -h[xm1_ym1] - 2.0f * h[x_ym1] - h[xp1_ym1]
+                + h[xm1_yp1] + 2.0f * h[x_yp1] + h[xp1_yp1];
 
-            const float sobel_iy =
-                -i_arr[ym1 + xm1] - 2.0f * i_arr[ym1 + x] - i_arr[ym1 + xp1]
-                +i_arr[yp1 + xm1] + 2.0f * i_arr[yp1 + x] + i_arr[yp1 + xp1];
+            const float i_y =
+                -i_arr[xm1_ym1] - 2.0f * i_arr[x_ym1] - i_arr[xp1_ym1]
+                + i_arr[xm1_yp1] + 2.0f * i_arr[x_yp1] + i_arr[xp1_yp1];
 
-            const float p3 = sobel_gy * sobel_hy + sobel_iy;
+            const float p3 = g_y * h_y + i_y;
 
-            total += p1 + p2 + p3;
+            total += (p1 + p2 + p3);
         }
     }
 
