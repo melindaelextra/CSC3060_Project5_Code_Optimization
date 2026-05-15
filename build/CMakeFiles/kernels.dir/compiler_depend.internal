@@ -151,6 +151,7 @@ CMakeFiles/kernels.dir/src/kernel/bitwise.cpp.o
  /usr/include/c++/13/span
  /usr/include/c++/13/sstream
  /usr/include/c++/13/stdexcept
+ /usr/include/c++/13/stdlib.h
  /usr/include/c++/13/streambuf
  /usr/include/c++/13/string
  /usr/include/c++/13/string_view
@@ -295,9 +296,15 @@ CMakeFiles/kernels.dir/src/kernel/bitwise.cpp.o
  /usr/include/x86_64-linux-gnu/sys/select.h
  /usr/include/x86_64-linux-gnu/sys/single_threaded.h
  /usr/include/x86_64-linux-gnu/sys/types.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/emmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mm_malloc.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mwaitintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/pmmintrin.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h
 
 CMakeFiles/kernels.dir/src/kernel/blackscholes.cpp.o
  /mnt/c/Users/LENOVO/Documents/OPERATOR_DEVIA/0_DEPI_PUNYA/Ngajar/Melinda/SMT 4/CSC Project5/CSC3060_Project5_Code_Optimization/src/kernel/blackscholes.cpp
@@ -448,6 +455,7 @@ CMakeFiles/kernels.dir/src/kernel/blackscholes.cpp.o
  /usr/include/c++/13/span
  /usr/include/c++/13/sstream
  /usr/include/c++/13/stdexcept
+ /usr/include/c++/13/stdlib.h
  /usr/include/c++/13/streambuf
  /usr/include/c++/13/string
  /usr/include/c++/13/string_view
@@ -588,9 +596,15 @@ CMakeFiles/kernels.dir/src/kernel/blackscholes.cpp.o
  /usr/include/x86_64-linux-gnu/sys/select.h
  /usr/include/x86_64-linux-gnu/sys/single_threaded.h
  /usr/include/x86_64-linux-gnu/sys/types.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/emmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mm_malloc.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mwaitintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/pmmintrin.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h
 
 CMakeFiles/kernels.dir/src/kernel/filter_gradient.cpp.o
  /mnt/c/Users/LENOVO/Documents/OPERATOR_DEVIA/0_DEPI_PUNYA/Ngajar/Melinda/SMT 4/CSC Project5/CSC3060_Project5_Code_Optimization/src/kernel/filter_gradient.cpp
@@ -740,6 +754,7 @@ CMakeFiles/kernels.dir/src/kernel/filter_gradient.cpp.o
  /usr/include/c++/13/span
  /usr/include/c++/13/sstream
  /usr/include/c++/13/stdexcept
+ /usr/include/c++/13/stdlib.h
  /usr/include/c++/13/streambuf
  /usr/include/c++/13/string
  /usr/include/c++/13/string_view
@@ -880,9 +895,15 @@ CMakeFiles/kernels.dir/src/kernel/filter_gradient.cpp.o
  /usr/include/x86_64-linux-gnu/sys/select.h
  /usr/include/x86_64-linux-gnu/sys/single_threaded.h
  /usr/include/x86_64-linux-gnu/sys/types.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/emmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mm_malloc.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mwaitintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/pmmintrin.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h
 
 CMakeFiles/kernels.dir/src/kernel/graph.cpp.o
  /mnt/c/Users/LENOVO/Documents/OPERATOR_DEVIA/0_DEPI_PUNYA/Ngajar/Melinda/SMT 4/CSC Project5/CSC3060_Project5_Code_Optimization/src/kernel/graph.cpp
@@ -1030,6 +1051,7 @@ CMakeFiles/kernels.dir/src/kernel/graph.cpp.o
  /usr/include/c++/13/span
  /usr/include/c++/13/sstream
  /usr/include/c++/13/stdexcept
+ /usr/include/c++/13/stdlib.h
  /usr/include/c++/13/streambuf
  /usr/include/c++/13/string
  /usr/include/c++/13/string_view
@@ -1170,9 +1192,15 @@ CMakeFiles/kernels.dir/src/kernel/graph.cpp.o
  /usr/include/x86_64-linux-gnu/sys/select.h
  /usr/include/x86_64-linux-gnu/sys/single_threaded.h
  /usr/include/x86_64-linux-gnu/sys/types.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/emmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mm_malloc.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mwaitintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/pmmintrin.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h
 
 CMakeFiles/kernels.dir/src/kernel/grff.cpp.o
  /mnt/c/Users/LENOVO/Documents/OPERATOR_DEVIA/0_DEPI_PUNYA/Ngajar/Melinda/SMT 4/CSC Project5/CSC3060_Project5_Code_Optimization/src/kernel/grff.cpp
@@ -1323,6 +1351,7 @@ CMakeFiles/kernels.dir/src/kernel/grff.cpp.o
  /usr/include/c++/13/span
  /usr/include/c++/13/sstream
  /usr/include/c++/13/stdexcept
+ /usr/include/c++/13/stdlib.h
  /usr/include/c++/13/streambuf
  /usr/include/c++/13/string
  /usr/include/c++/13/string_view
@@ -1463,9 +1492,15 @@ CMakeFiles/kernels.dir/src/kernel/grff.cpp.o
  /usr/include/x86_64-linux-gnu/sys/select.h
  /usr/include/x86_64-linux-gnu/sys/single_threaded.h
  /usr/include/x86_64-linux-gnu/sys/types.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/emmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mm_malloc.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mwaitintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/pmmintrin.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h
 
 CMakeFiles/kernels.dir/src/kernel/image_proc.cpp.o
  /mnt/c/Users/LENOVO/Documents/OPERATOR_DEVIA/0_DEPI_PUNYA/Ngajar/Melinda/SMT 4/CSC Project5/CSC3060_Project5_Code_Optimization/src/kernel/image_proc.cpp
@@ -1616,6 +1651,7 @@ CMakeFiles/kernels.dir/src/kernel/image_proc.cpp.o
  /usr/include/c++/13/span
  /usr/include/c++/13/sstream
  /usr/include/c++/13/stdexcept
+ /usr/include/c++/13/stdlib.h
  /usr/include/c++/13/streambuf
  /usr/include/c++/13/string
  /usr/include/c++/13/string_view
@@ -1756,9 +1792,15 @@ CMakeFiles/kernels.dir/src/kernel/image_proc.cpp.o
  /usr/include/x86_64-linux-gnu/sys/select.h
  /usr/include/x86_64-linux-gnu/sys/single_threaded.h
  /usr/include/x86_64-linux-gnu/sys/types.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/emmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mm_malloc.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mwaitintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/pmmintrin.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h
 
 CMakeFiles/kernels.dir/src/kernel/matmul.cpp.o
  /mnt/c/Users/LENOVO/Documents/OPERATOR_DEVIA/0_DEPI_PUNYA/Ngajar/Melinda/SMT 4/CSC Project5/CSC3060_Project5_Code_Optimization/src/kernel/matmul.cpp
@@ -1909,6 +1951,7 @@ CMakeFiles/kernels.dir/src/kernel/matmul.cpp.o
  /usr/include/c++/13/span
  /usr/include/c++/13/sstream
  /usr/include/c++/13/stdexcept
+ /usr/include/c++/13/stdlib.h
  /usr/include/c++/13/streambuf
  /usr/include/c++/13/string
  /usr/include/c++/13/string_view
@@ -2049,9 +2092,15 @@ CMakeFiles/kernels.dir/src/kernel/matmul.cpp.o
  /usr/include/x86_64-linux-gnu/sys/select.h
  /usr/include/x86_64-linux-gnu/sys/single_threaded.h
  /usr/include/x86_64-linux-gnu/sys/types.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/emmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mm_malloc.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mwaitintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/pmmintrin.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h
 
 CMakeFiles/kernels.dir/src/kernel/relu.cpp.o
  /mnt/c/Users/LENOVO/Documents/OPERATOR_DEVIA/0_DEPI_PUNYA/Ngajar/Melinda/SMT 4/CSC Project5/CSC3060_Project5_Code_Optimization/src/kernel/relu.cpp
@@ -2202,6 +2251,7 @@ CMakeFiles/kernels.dir/src/kernel/relu.cpp.o
  /usr/include/c++/13/span
  /usr/include/c++/13/sstream
  /usr/include/c++/13/stdexcept
+ /usr/include/c++/13/stdlib.h
  /usr/include/c++/13/streambuf
  /usr/include/c++/13/string
  /usr/include/c++/13/string_view
@@ -2342,9 +2392,15 @@ CMakeFiles/kernels.dir/src/kernel/relu.cpp.o
  /usr/include/x86_64-linux-gnu/sys/select.h
  /usr/include/x86_64-linux-gnu/sys/single_threaded.h
  /usr/include/x86_64-linux-gnu/sys/types.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/emmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mm_malloc.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mwaitintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/pmmintrin.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h
 
 CMakeFiles/kernels.dir/src/kernel/sparse_spmm.cpp.o
  /mnt/c/Users/LENOVO/Documents/OPERATOR_DEVIA/0_DEPI_PUNYA/Ngajar/Melinda/SMT 4/CSC Project5/CSC3060_Project5_Code_Optimization/src/kernel/sparse_spmm.cpp
@@ -2496,6 +2552,7 @@ CMakeFiles/kernels.dir/src/kernel/sparse_spmm.cpp.o
  /usr/include/c++/13/span
  /usr/include/c++/13/sstream
  /usr/include/c++/13/stdexcept
+ /usr/include/c++/13/stdlib.h
  /usr/include/c++/13/streambuf
  /usr/include/c++/13/string
  /usr/include/c++/13/string_view
@@ -2643,11 +2700,17 @@ CMakeFiles/kernels.dir/src/kernel/sparse_spmm.cpp.o
  /usr/include/x86_64-linux-gnu/sys/select.h
  /usr/include/x86_64-linux-gnu/sys/single_threaded.h
  /usr/include/x86_64-linux-gnu/sys/types.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/emmintrin.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mm_malloc.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/mwaitintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/pmmintrin.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h
 
 CMakeFiles/kernels.dir/src/kernel/trace_replay.cpp.o
  /mnt/c/Users/LENOVO/Documents/OPERATOR_DEVIA/0_DEPI_PUNYA/Ngajar/Melinda/SMT 4/CSC Project5/CSC3060_Project5_Code_Optimization/src/kernel/trace_replay.cpp

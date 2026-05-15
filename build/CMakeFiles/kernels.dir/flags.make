@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I"/mnt/c/Users/LENOVO/Documents/OPERATOR_DEVIA/0_DEPI_PUNYA/Ngajar/Melinda/SMT 4/CSC Project5/CSC3060_Project5_Code_Optimization/include"
 
-CXX_FLAGS = -std=c++23 -ffast-math -O2 -Wall -g -fno-omit-frame-pointer
+CXX_FLAGS = -O3 -march=native -fopenmp -std=c++23 -ffast-math -O2 -Wall -g -fno-omit-frame-pointer
 

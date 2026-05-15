@@ -1,1 +1,1 @@
-/usr/bin/c++ CMakeFiles/single_bench.dir/src/main/single_bench.cpp.o -o single_bench  libkernels.a 
+/usr/bin/c++ -O3 -march=native -fopenmp CMakeFiles/single_bench.dir/src/main/single_bench.cpp.o -o single_bench  libkernels.a 
