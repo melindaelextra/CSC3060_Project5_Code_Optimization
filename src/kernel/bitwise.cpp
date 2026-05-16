@@ -62,45 +62,23 @@ void stu_bitwise(std::span<std::int8_t> result, std::span<const std::int8_t> a,
     constexpr std::uint8_t kMaskHi = 0xC3u;
 
     const size_t n = result.size();
-    size_t i = 0;
 
-    for (; i + 3 < n; i += 4) {
-#pragma GCC unroll 4
-        for (int t = 0; t < 4; ++t) {
-            const auto ua = static_cast<std::uint8_t>(a[i+t]);
-            const auto ub = static_cast<std::uint8_t>(b[i+t]);
+    #pragma omp simd
+    for (size_t i = 0; i < n; ++i) {
 
-            const auto shared = ua & ub;
-            const auto either = ua | ub;
-            const auto diff = ua ^ ub;
-
-            const auto mixed0 =
-                (diff & kMaskLo) | (~shared & ~kMaskLo);
-
-            const auto mixed1 =
-                (((either ^ kMaskHi) & (shared | ~kMaskHi)) ^ diff);
-
-            result[i+t] =
-                static_cast<std::int8_t>(mixed0 ^ mixed1);
-        }
-    }
-
-    for (; i < n; ++i) {
-        const auto ua = static_cast<std::uint8_t>(a[i]);
-        const auto ub = static_cast<std::uint8_t>(b[i]);
+        const auto ua = (std::uint8_t)a[i];
+        const auto ub = (std::uint8_t)b[i];
 
         const auto shared = ua & ub;
         const auto either = ua | ub;
-        const auto diff = ua ^ ub;
+        const auto diff   = ua ^ ub;
 
-        const auto mixed0 =
-            (diff & kMaskLo) | (~shared & ~kMaskLo);
+        const auto mixed0 = (diff & kMaskLo) | (~shared & ~kMaskLo);
 
         const auto mixed1 =
             (((either ^ kMaskHi) & (shared | ~kMaskHi)) ^ diff);
 
-        result[i] =
-            static_cast<std::int8_t>(mixed0 ^ mixed1);
+        result[i] = (std::int8_t)(mixed0 ^ mixed1);
     }
 }
 

@@ -148,8 +148,9 @@ void stu_filter_gradient(float& out, const data_struct& data,
         const std::size_t ym1 = (y - 1) * W;
         const std::size_t y0  = y * W;
         const std::size_t yp1 = (y + 1) * W;
-
-        for (std::size_t x = 1; x + 1 < W; ++x) {
+        
+        #pragma omp simd reduction(+:total)
+        for (std::size_t x = 1; x < W - 1; ++x) {
 
             const std::size_t xm1 = x - 1;
             const std::size_t x0  = x;

@@ -69,22 +69,14 @@ void stu_graph(std::uint64_t& out, const Graph& graph) {
     
     std::uint64_t checksum = 0;
 
+    #pragma omp parallel for reduction(+:checksum)
     for (int u = 0; u < graph.n; ++u) {
 
         const Edge* e = graph.nodes[u].edges;
 
-        // manual unroll
         while (e) {
-
-            checksum += static_cast<std::uint64_t>(e->to);
-
-            const Edge* next = e->next;
-
-            if (!next) break;
-
-            checksum += static_cast<std::uint64_t>(next->to);
-
-            e = next->next;
+            checksum += (std::uint64_t)e->to;
+            e = e->next;
         }
     }
 
